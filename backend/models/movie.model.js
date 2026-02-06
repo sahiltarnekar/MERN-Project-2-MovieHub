@@ -1,14 +1,22 @@
-const mongoose = require("mongoose");
+const { Schema, model } = require("mongoose");
+const { commonString, commonNumber } = require("../utils/common");
 
-const movieSchema = new mongoose.Schema(
+const movieSchema = new Schema(
   {
-    title: { type: String, required: true },
-    director: { type: String, required: true },
-    genre: { type: String, required: true },
-    rating: { type: Number, required: true },
-    posters: { type: [String], required: true }
+    title: commonString,
+    director: commonString,
+    genre: commonString,
+    rating: commonNumber,
+
+    // multiple images
+    posters: {
+      type: [String],
+      required: true,
+      default: ["dummy-movie.jpg"]
+    }
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Movie", movieSchema);
+const Movie = model("Movie", movieSchema);
+module.exports = Movie;
